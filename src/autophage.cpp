@@ -294,8 +294,14 @@ static Presets presets(hw.seed.qspi);
 static Settings settings(hw, &pager);
 static CvMatrix cv_matrix(kNumCvInputs);
 
+#ifndef AUTOPHAGE_VERSION
+#define AUTOPHAGE_VERSION "0.0.0"
+#endif
+#ifndef AUTOPHAGE_GIT_HASH
+#define AUTOPHAGE_GIT_HASH "dev"
+#endif
 static hostlink::Host host(presets, "autophage", "Autophage Wave Folder",
-                           "0.1.0", "Alpha1");
+                           AUTOPHAGE_VERSION, AUTOPHAGE_GIT_HASH);
 
 static const Manual kManual =
     Manual()

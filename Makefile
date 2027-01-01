@@ -38,6 +38,13 @@ ifeq ($(BOARD),v2)
 C_DEFS += -DALCHEMY_BOARD_V2
 endif
 
+# ── Version stamp (HostLink HELLO + descriptor) ─────────────────────────────
+# version.txt is maintained by release-please; the short git hash marks
+# exactly which commit a binary came from (+ "-dirty" for local changes).
+AUTOPHAGE_VERSION  := $(shell cat version.txt 2>/dev/null || echo 0.0.0)
+AUTOPHAGE_GIT_HASH := $(shell git describe --always --dirty --abbrev=7 --exclude '*' 2>/dev/null || echo dev)
+C_DEFS += -DAUTOPHAGE_VERSION='"$(AUTOPHAGE_VERSION)"' -DAUTOPHAGE_GIT_HASH='"$(AUTOPHAGE_GIT_HASH)"'
+
 # ── Daisy bootloader build (BOOT_SRAM) ──────────────────────────────────────
 APP_TYPE = BOOT_SRAM
 LDSCRIPT = $(ALCHEMY_DIR)/cmake/linkers/alchemy_stm32h750ib_sram.lds
