@@ -131,6 +131,15 @@ The Alchemy Lab runs a custom bootloader (`DaisyBootloader-AlchemyLabV2`) that s
 make program-dfu
 ```
 
+## Releases
+
+Releases are automated via [release-please](.github/workflows/release-please.yml) using [Conventional Commits](https://www.conventionalcommits.org/) on `main`:
+
+1. **Commit with prefixes** such as `feat:` (bumps minor pre-1.0), `fix:`, or `refactor:` (bumps patch).
+2. **Merge the release PR:** `release-please` maintains an open PR that updates `version.txt`, `.release-please-manifest.json`, and `CHANGELOG.md`. Merging that PR creates the `vX.Y.Z` git tag and GitHub Release.
+3. **Automatic firmware artifacts:** On release creation, the `build-release` job checks out the tag (with submodules), builds the firmware, and attaches `autophage-vX.Y.Z.bin`, `autophage-vX.Y.Z.elf`, `autophage-vX.Y.Z.descriptor.json` (when `autophage.descriptor.json` is present in the repo, stamped with the release version and commit SHA), and `SHA256SUMS.txt` to the release. Each binary stamps `version.txt` (`AUTOPHAGE_VERSION`) and the short commit hash (`AUTOPHAGE_GIT_HASH`) into HostLink.
+4. **Manual backfill / rebuild:** To attach or rebuild artifacts for an existing release tag, run **Actions → Release → Run workflow** and enter the tag (e.g., `v0.1.0`).
+
 ## License
 
 MIT — see [LICENSE](LICENSE). libDaisy is independently MIT-licensed by Electrosmith.
