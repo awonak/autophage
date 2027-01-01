@@ -1,0 +1,555 @@
+{
+  "dv": 1,
+  "module": {
+    "id": "autophage",
+    "name": "Autophage Wave Folder",
+    "fw": "0.1.0",
+    "git": "Alpha1",
+    "sdk": "0.11.0",
+    "board": "v2",
+    "tagline": "Dual parallel wave folder with feedback, distortion, and filter"
+  },
+  "schemaHash": 2623931011,
+  "size": 14629,
+  "components": [
+    {
+      "id": "pager",
+      "kind": "pager",
+      "hash": 1346847796,
+      "size": 72,
+      "off": 0,
+      "pages": 3,
+      "pots": 6,
+      "pageNames": [
+        "Fold",
+        "Destroy",
+        "Q"
+      ],
+      "pageColors": [
+        "#67e8f9",
+        "#f75757",
+        "#ffffff"
+      ],
+      "pageHelp": [
+        "Dual parallel wave folding core inspired by the Serge Wave Multiplier and Zlob Foldiplier. Features independent folding drive, bipolar DC symmetry offset, and cubic polynomial warp shaping per channel.",
+        "Dedicated post-folder tone destruction chains for Channel 1 and Channel 2, featuring analog-modeled damped feedback, overdrive distortion, and bipolar DJ filters.",
+        "Filter resonance adjustment for the Channel 1 and Channel 2 DJ filters, accessed by latching B3 on the Destroy page."
+      ],
+      "fields": [
+        {
+          "id": "fold_1",
+          "name": "Fold 1",
+          "off": 0,
+          "type": "f32",
+          "page": 0,
+          "pot": 0,
+          "def": 0,
+          "disp": {
+            "kind": "norm"
+          },
+          "help": "Controls input gain and wave folding depth for Channel 1. Turning clockwise amplifies the waveform past folding thresholds, repeatedly folding signal peaks back inward via a piecewise linear triangle loop to generate rich harmonic overtone series.",
+          "see": [
+            "symmetry_1",
+            "warp_1",
+            "fold_2",
+            "feedback_1"
+          ]
+        },
+        {
+          "id": "fold_2",
+          "name": "Fold 2",
+          "off": 4,
+          "type": "f32",
+          "page": 0,
+          "pot": 1,
+          "def": 0,
+          "disp": {
+            "kind": "norm"
+          },
+          "help": "Controls input gain and wave folding depth for Channel 2. Turning clockwise amplifies the waveform past folding thresholds, repeatedly folding signal peaks back inward via a piecewise linear triangle loop to generate rich harmonic overtone series.",
+          "see": [
+            "symmetry_2",
+            "warp_2",
+            "fold_1",
+            "feedback_2"
+          ]
+        },
+        {
+          "id": "symmetry_1",
+          "name": "Sym 1",
+          "off": 8,
+          "type": "f32",
+          "page": 0,
+          "pot": 2,
+          "def": 0.5,
+          "disp": {
+            "kind": "linear",
+            "lo": -1,
+            "hi": 1
+          },
+          "help": "Injects bipolar DC offset bias into Channel 1 before soft saturation and folding. At noon the folds are balanced. Turning clockwise shifts the waveform upward to fold positive crests more heavily; turning counter-clockwise favors negative trough folds.",
+          "see": [
+            "fold_1",
+            "warp_1",
+            "symmetry_2"
+          ]
+        },
+        {
+          "id": "symmetry_2",
+          "name": "Sym 2",
+          "off": 12,
+          "type": "f32",
+          "page": 0,
+          "pot": 3,
+          "def": 0.5,
+          "disp": {
+            "kind": "linear",
+            "lo": -1,
+            "hi": 1
+          },
+          "help": "Injects bipolar DC offset bias into Channel 2 before soft saturation and folding. At noon the folds are balanced. Turning clockwise shifts the waveform upward to fold positive crests more heavily; turning counter-clockwise favors negative trough folds.",
+          "see": [
+            "fold_2",
+            "warp_2",
+            "symmetry_1"
+          ]
+        },
+        {
+          "id": "warp_1",
+          "name": "Warp 1",
+          "off": 16,
+          "type": "f32",
+          "page": 0,
+          "pot": 4,
+          "def": 0.5,
+          "disp": {
+            "kind": "linear",
+            "lo": -1,
+            "hi": 1
+          },
+          "help": "Reshapes Channel 1 waveform slope and inflection before folding using a cubic polynomial transfer function (`x + warp * (x³ - x)`). Counter-clockwise steepens zero-crossings and flattens peaks into square-like odd harmonics; clockwise creates a cubic sigmoid S-curve with pinched center and steep peaks.",
+          "see": [
+            "fold_1",
+            "symmetry_1",
+            "warp_2"
+          ]
+        },
+        {
+          "id": "warp_2",
+          "name": "Warp 2",
+          "off": 20,
+          "type": "f32",
+          "page": 0,
+          "pot": 5,
+          "def": 0.5,
+          "disp": {
+            "kind": "linear",
+            "lo": -1,
+            "hi": 1
+          },
+          "help": "Reshapes Channel 2 waveform slope and inflection before folding using a cubic polynomial transfer function (`x + warp * (x³ - x)`). Counter-clockwise steepens zero-crossings and flattens peaks into square-like odd harmonics; clockwise creates a cubic sigmoid S-curve with pinched center and steep peaks.",
+          "see": [
+            "fold_2",
+            "symmetry_2",
+            "warp_1"
+          ]
+        },
+        {
+          "id": "feedback_1",
+          "name": "Feed 1",
+          "off": 24,
+          "type": "f32",
+          "page": 1,
+          "pot": 0,
+          "def": 0,
+          "disp": {
+            "kind": "norm"
+          },
+          "help": "Feeds post-folder signal back into Channel 1 input through a ~1.5 ms delay tap, 1.8 kHz damping filter, 20 Hz DC blocker, and soft saturation. Adds dense body resonance, chaotic sub-octave growls, or sustained self-oscillation.",
+          "see": [
+            "fold_1",
+            "distortion_1",
+            "feedback_2"
+          ]
+        },
+        {
+          "id": "feedback_2",
+          "name": "Feed 2",
+          "off": 28,
+          "type": "f32",
+          "page": 1,
+          "pot": 1,
+          "def": 0,
+          "disp": {
+            "kind": "norm"
+          },
+          "help": "Feeds post-folder signal back into Channel 2 input through a ~1.5 ms delay tap, 1.8 kHz damping filter, 20 Hz DC blocker, and soft saturation. Adds dense body resonance, chaotic sub-octave growls, or sustained self-oscillation.",
+          "see": [
+            "fold_2",
+            "distortion_2",
+            "feedback_1"
+          ]
+        },
+        {
+          "id": "distortion_1",
+          "name": "Dist 1",
+          "off": 32,
+          "type": "f32",
+          "page": 1,
+          "pot": 2,
+          "def": 0,
+          "disp": {
+            "kind": "norm"
+          },
+          "help": "Independent asymmetric overdrive with internal feedback diode emulation and wet/dry blend for Channel 1. Generates thick, aggressive fuzz harmonics. FX order is controlled by Dist Routing.",
+          "see": [
+            "dist_routing",
+            "filter_1",
+            "feedback_1",
+            "distortion_2"
+          ]
+        },
+        {
+          "id": "distortion_2",
+          "name": "Dist 2",
+          "off": 36,
+          "type": "f32",
+          "page": 1,
+          "pot": 3,
+          "def": 0,
+          "disp": {
+            "kind": "norm"
+          },
+          "help": "Independent asymmetric overdrive with internal feedback diode emulation and wet/dry blend for Channel 2. Generates thick, aggressive fuzz harmonics. FX order is controlled by Dist Routing.",
+          "see": [
+            "dist_routing",
+            "filter_2",
+            "feedback_2",
+            "distortion_1"
+          ]
+        },
+        {
+          "id": "filter_1",
+          "name": "Filter 1",
+          "off": 40,
+          "type": "f32",
+          "page": 1,
+          "pot": 4,
+          "def": 0.5,
+          "disp": {
+            "kind": "linear",
+            "lo": -1,
+            "hi": 1
+          },
+          "help": "Bipolar 12 dB/oct DJ-style filter for Channel 1. Flat at noon. Counter-clockwise sweeps a low-pass filter down to 30 Hz to tame harsh harmonics; clockwise sweeps a high-pass filter up to 16 kHz to carve out low frequencies. Resonance is adjusted on the Q sub-page.",
+          "see": [
+            "filter_q_1",
+            "dist_routing",
+            "distortion_1",
+            "filter_2"
+          ]
+        },
+        {
+          "id": "filter_2",
+          "name": "Filter 2",
+          "off": 44,
+          "type": "f32",
+          "page": 1,
+          "pot": 5,
+          "def": 0.5,
+          "disp": {
+            "kind": "linear",
+            "lo": -1,
+            "hi": 1
+          },
+          "help": "Bipolar 12 dB/oct DJ-style filter for Channel 2. Flat at noon. Counter-clockwise sweeps a low-pass filter down to 30 Hz to tame harsh harmonics; clockwise sweeps a high-pass filter up to 16 kHz to carve out low frequencies. Resonance is adjusted on the Q sub-page.",
+          "see": [
+            "filter_q_2",
+            "dist_routing",
+            "distortion_2",
+            "filter_1"
+          ]
+        },
+        {
+          "id": "q_unused_1",
+          "name": "Unused",
+          "off": 48,
+          "type": "f32",
+          "page": 2,
+          "pot": 0,
+          "def": 0,
+          "disp": {
+            "kind": "norm"
+          },
+          "help": "Unused parameter on the Q edit sub-page."
+        },
+        {
+          "id": "q_unused_2",
+          "name": "Unused",
+          "off": 52,
+          "type": "f32",
+          "page": 2,
+          "pot": 1,
+          "def": 0,
+          "disp": {
+            "kind": "norm"
+          },
+          "help": "Unused parameter on the Q edit sub-page."
+        },
+        {
+          "id": "q_unused_3",
+          "name": "Unused",
+          "off": 56,
+          "type": "f32",
+          "page": 2,
+          "pot": 2,
+          "def": 0,
+          "disp": {
+            "kind": "norm"
+          },
+          "help": "Unused parameter on the Q edit sub-page."
+        },
+        {
+          "id": "q_unused_4",
+          "name": "Unused",
+          "off": 60,
+          "type": "f32",
+          "page": 2,
+          "pot": 3,
+          "def": 0,
+          "disp": {
+            "kind": "norm"
+          },
+          "help": "Unused parameter on the Q edit sub-page."
+        },
+        {
+          "id": "filter_q_1",
+          "name": "Q 1",
+          "off": 64,
+          "type": "f32",
+          "page": 2,
+          "pot": 4,
+          "def": 0.2,
+          "disp": {
+            "kind": "norm"
+          },
+          "help": "Adjusts resonance ($Q$) for Channel 1's DJ filter. Ranges from flat Butterworth response up to self-oscillating peak emphasis. Resonance is tapered near center cutoff to keep neutral sweeps smooth.",
+          "see": [
+            "filter_1",
+            "filter_q_2",
+            "q_edit"
+          ]
+        },
+        {
+          "id": "filter_q_2",
+          "name": "Q 2",
+          "off": 68,
+          "type": "f32",
+          "page": 2,
+          "pot": 5,
+          "def": 0.2,
+          "disp": {
+            "kind": "norm"
+          },
+          "help": "Adjusts resonance ($Q$) for Channel 2's DJ filter. Ranges from flat Butterworth response up to self-oscillating peak emphasis. Resonance is tapered near center cutoff to keep neutral sweeps smooth.",
+          "see": [
+            "filter_2",
+            "filter_q_1",
+            "q_edit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "kind": "opaque",
+      "hash": 277458649,
+      "size": 14526,
+      "off": 72,
+      "name": "Data 1"
+    },
+    {
+      "id": "settings",
+      "kind": "settings",
+      "hash": 3877935929,
+      "size": 4,
+      "off": 14598,
+      "gestures": [
+        {
+          "page": 0,
+          "pot": 2,
+          "name": "Preset Slot"
+        },
+        {
+          "page": 0,
+          "pot": 3,
+          "name": "Save / Load"
+        }
+      ],
+      "fields": [
+        {
+          "id": "s0.0",
+          "name": "Brightness",
+          "off": 0,
+          "page": 0,
+          "pot": 0,
+          "type": "f32",
+          "def": 0.2632,
+          "disp": {
+            "kind": "brightness",
+            "lo": 0.05,
+            "hi": 1
+          },
+          "help": "Global LED brightness control in safe ranges. Uses more power."
+        }
+      ]
+    },
+    {
+      "id": "buttons",
+      "kind": "buttons",
+      "hash": 3559381523,
+      "size": 3,
+      "off": 14602,
+      "modal": [
+        {
+          "id": "q_edit",
+          "name": "Q Edit",
+          "index": 2,
+          "page": 1,
+          "gestures": [
+            {
+              "gesture": "tap",
+              "label": "Toggle Q Edit Mode"
+            }
+          ],
+          "help": "Toggles between Page 2 (Destroy) and Page 3 (Q). In normal mode, the bottom row knobs sweep the bipolar DJ filter cutoff frequency. When latched into Q Edit mode, the bottom knobs calibrate filter resonance (Q).",
+          "see": [
+            "filter_1",
+            "filter_2",
+            "filter_q_1",
+            "filter_q_2"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "id": "stereo_link",
+          "name": "Stereo Link",
+          "off": 0,
+          "page": 0,
+          "type": "enum",
+          "zones": 2,
+          "def": 0,
+          "disp": {
+            "kind": "enum",
+            "labels": [
+              "Normal",
+              "Stereo Link"
+            ]
+          },
+          "btn": {
+            "index": 1,
+            "action": "toggle",
+            "gestures": [
+              {
+                "gesture": "tap",
+                "label": "Toggle Normal / Stereo Link"
+              }
+            ]
+          },
+          "help": "Selects audio input routing mode. In **Normal**, inputs 1 and 2 operate as independent parallel channels for stereo or dual-mono sources. In **Stereo Link**, input 1 is multed to both channels, allowing parallel dual-folder processing of a single mono source.",
+          "see": [
+            "bypassed",
+            "fold_1",
+            "fold_2"
+          ]
+        },
+        {
+          "id": "bypassed",
+          "name": "Bypass",
+          "off": 1,
+          "page": 0,
+          "type": "enum",
+          "zones": 2,
+          "def": 0,
+          "disp": {
+            "kind": "enum",
+            "labels": [
+              "Active",
+              "Bypassed"
+            ]
+          },
+          "btn": {
+            "index": 2,
+            "action": "toggle",
+            "gestures": [
+              {
+                "gesture": "tap",
+                "label": "Toggle Active / Bypassed"
+              }
+            ]
+          },
+          "help": "Master DSP effect bypass. When bypassed, incoming audio routes directly to outputs unprocessed and panel LED rings are extinguished.",
+          "see": [
+            "stereo_link",
+            "fold_1",
+            "fold_2"
+          ]
+        },
+        {
+          "id": "dist_routing",
+          "name": "Dist Routing",
+          "off": 2,
+          "page": 1,
+          "type": "enum",
+          "zones": 2,
+          "def": 0,
+          "disp": {
+            "kind": "enum",
+            "labels": [
+              "Pre-Filter",
+              "Post-Filter"
+            ]
+          },
+          "btn": {
+            "index": 1,
+            "action": "toggle",
+            "gestures": [
+              {
+                "gesture": "tap",
+                "label": "Toggle Pre-Filter / Post-Filter"
+              }
+            ]
+          },
+          "help": "Configures the FX chain processing order. **Pre-Filter** routes overdrive distortion into the DJ filter to smooth aggressive fuzz overtones. **Post-Filter** routes the filter into distortion to push resonant filter peaks into hard clipping.",
+          "see": [
+            "distortion_1",
+            "distortion_2",
+            "filter_1",
+            "filter_2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "kind": "name",
+      "hash": 1312902493,
+      "size": 24,
+      "off": 14605
+    }
+  ],
+  "manual": {
+    "preamble": "Autophage is a dual parallel wave folder firmware for the Hermetic Modular Alchemy Lab, heavily inspired by the Zlob Foldiplier and Serge Wave Multiplier. It features two parallel independent wave folders with symmetry offset and cubic polynomial warping, paired with an analog-modeled damped feedback loop, overdrive distortion, and a bipolar DJ-style filter.",
+    "sections": [
+      {
+        "id": "signal-flow",
+        "title": "Signal Flow",
+        "body": "Audio enters via Jack 1 and Jack 2 (or multed from Jack 1 in Stereo Link mode). Each channel sums incoming audio with a damped feedback loop (~1.5 ms delay, 1.8 kHz LPF, DC blocker, and tanh saturation) before applying cubic polynomial warp shaping and DC symmetry offset. The signal is then driven into a piecewise linear triangle wavefolding loop. Folded audio passes through an asymmetric distortion and a bipolar DJ filter in user-selectable order."
+      }
+    ],
+    "presets": {
+      "help": "A preset captures every knob on every page, button toggles, distortion routing, and filter resonance."
+    }
+  }
+}
